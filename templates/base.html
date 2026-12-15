@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ClearLedger{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">C</span><span>ClearLedger<small>PERSONAL FINANCE</small></span></a>
+      <p class="nav-label">MENU</p>
+      <nav>
+        <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">▦ <span>Dashboard</span></a>
+        <a href="{{ url_for('add_expense') }}" class="{% if request.endpoint in ['add_expense','edit_expense'] %}active{% endif %}">＋ <span>Add Expense</span></a>
+        <a href="{{ url_for('history') }}" class="{% if request.endpoint == 'history' %}active{% endif %}">▤ <span>Expense History</span></a>
+      </nav>
+      <div class="sidebar-note"><div class="note-icon">✦</div><strong>Small steps add up.</strong><p>Keep track of every expense and make your money decisions with confidence.</p></div>
+      <div class="sidebar-foot">CLEARLEDGER · LOCAL APP</div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">PERSONAL FINANCE</span><h1>{% block heading %}Dashboard{% endblock %}</h1></div><div class="today">{{ now }}</div></header>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+      <footer>ClearLedger <span>·</span> Your expenses, clearly organized.</footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{% if expense %}Edit{% else %}Add{% endif %} Expense · ClearLedger{% endblock %}
+{% block heading %}{% if expense %}Edit expense{% else %}Add a new expense{% endif %}{% endblock %}
+{% block content %}
+<div class="page-intro"><p>Record the details below to keep your spending up to date.</p></div>
+<form class="form-panel" method="POST">
+  <div class="form-title"><span class="eyebrow">TRANSACTION DETAILS</span><h3>Expense information</h3><p>Fields marked with * are required.</p></div>
+  <div class="form-grid">
+    <label class="full">Expense title *<input name="title" placeholder="e.g. Grocery shopping" required value="{{ expense.title if expense else '' }}"></label>
+    <label>Amount (৳) *<input name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required value="{{ expense.amount if expense else '' }}"></label>
+    <label>Category *<select name="category" required>{% for cat in ['Food & Dining','Transport','Shopping','Bills & Utilities','Health','Education','Entertainment','Other'] %}<option value="{{ cat }}" {% if expense and expense.category == cat %}selected{% endif %}>{{ cat }}</option>{% endfor %}</select></label>
+    <label>Date *<input name="expense_date" type="date" required value="{{ expense.expense_date if expense else today }}"></label>
+    <label>Payment method<select name="payment_method">{% for method in ['Cash','Debit Card','Credit Card','Bank Transfer','Mobile Wallet','Other'] %}<option {% if expense and expense.payment_method == method %}selected{% endif %}>{{ method }}</option>{% endfor %}</select></label>
+    <label class="full">Notes<textarea name="notes" rows="4" placeholder="Add any extra details (optional)">{{ expense.notes if expense else '' }}</textarea></label>
+  </div>
+  <div class="form-actions"><a class="button button-outline" href="{{ url_for('history') }}">Cancel</a><button class="button" type="submit">{% if expense %}Save changes{% else %}Save expense{% endif %}</button></div>
+</form>
+{% endblock %}

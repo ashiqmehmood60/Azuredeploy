@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · ClearLedger{% endblock %}
+{% block heading %}Your financial overview{% endblock %}
+{% block content %}
+<section class="welcome"><div><span class="eyebrow light">YOUR MONEY AT A GLANCE</span><h2>Make every expense<br>count.</h2><p>A clearer view of where your money goes.</p><a class="button button-light" href="{{ url_for('add_expense') }}">＋ Add an expense</a></div><div class="welcome-art">◒</div></section>
+<section class="stats">
+  <article class="stat-card"><span class="stat-icon purple">৳</span><p>Total expenses</p><strong>৳{{ "%.2f"|format(total) }}</strong><small>Across all recorded transactions</small></article>
+  <article class="stat-card"><span class="stat-icon green">↗</span><p>This month</p><strong>৳{{ "%.2f"|format(month_total) }}</strong><small>Expenses recorded this month</small></article>
+  <article class="stat-card"><span class="stat-icon orange">▤</span><p>Transactions</p><strong>{{ count }}</strong><small>Total expense entries</small></article>
+</section>
+<section class="content-grid">
+  <article class="panel"><div class="panel-head"><div><span class="eyebrow">LATEST ACTIVITY</span><h3>Recent expenses</h3></div><a class="text-link" href="{{ url_for('history') }}">View all →</a></div>
+    {% if recent %}<div class="transaction-list">{% for item in recent %}<div class="transaction"><div class="category-dot">{{ item.category[0]|upper }}</div><div class="transaction-info"><strong>{{ item.title }}</strong><small>{{ item.category }} · {{ item.expense_date }}</small></div><b class="amount">− ৳{{ "%.2f"|format(item.amount) }}</b></div>{% endfor %}</div>{% else %}<div class="empty"><div>▤</div><strong>No expenses yet</strong><p>Add your first expense to see it here.</p><a class="text-link" href="{{ url_for('add_expense') }}">Add an expense →</a></div>{% endif %}
+  </article>
+  <article class="panel"><div class="panel-head"><div><span class="eyebrow">SPENDING BREAKDOWN</span><h3>By category</h3></div></div>
+    {% if categories %}{% set max_total = categories[0].total %}{% for item in categories %}<div class="category-row"><div><span>{{ item.category }}</span><b>৳{{ "%.2f"|format(item.total) }}</b></div><div class="bar"><i style="width: {{ (item.total / max_total * 100) if max_total else 0 }}%"></i></div></div>{% endfor %}{% else %}<div class="empty compact"><p>Your category breakdown will appear after you add expenses.</p></div>{% endif %}
+  </article>
+</section>
+{% endblock %}
